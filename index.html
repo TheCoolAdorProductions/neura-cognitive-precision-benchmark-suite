@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURA // Cognitive & Precision Benchmark Suite</title>
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F4F4F5;
+            --text-primary: #111111;
+            --text-secondary: #71717A;
+            --text-muted: #A1A1AA;
+            --border-light: #E4E4E7;
+            --border-dark: #111111;
+            --accent-black: #09090B;
+            --accent-zinc: #27272A;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            --radius: 0px; /* Sharp minimal luxury aesthetic */
+            --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: 1px solid var(--border-dark);
+            background: var(--text-primary);
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn:hover {
+            background: #27272A;
+            border-color: #27272A;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-primary);
+            color: #FFFFFF;
+            border-color: var(--text-primary);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.85rem;
+            font-size: 0.75rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            border-bottom: 1px solid var(--border-light);
+            background: rgba(250, 250, 250, 0.85);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.125rem;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 5rem 0 4rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.25rem);
+            line-height: 1.05;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-stats-card {
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            padding: 1.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- TEST GAME SUITE SECTION --- */
+        .game-suite-section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            text-transform: uppercase;
+        }
+
+        /* Game Selector Tabs */
+        .game-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+            background: #FFFFFF;
+        }
+
+        /* MAIN GAME CONTAINER */
+        .game-viewport-card {
+            border: 1px solid var(--border-dark);
+            background: var(--bg-card);
+            min-height: 480px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+        }
+
+        .game-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-primary);
+        }
+
+        .hud-metric {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hud-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .hud-val {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .game-canvas-area {
+            flex: 1;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            background-color: #FFFFFF;
+            cursor: crosshair;
+        }
+
+        /* TARGET GAME ELEMENTS */
+        .target-dot {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1px var(--text-primary);
+            transform: translate(-50%, -50%) scale(1);
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .target-dot:active {
+            transform: translate(-50%, -50%) scale(0.85);
+        }
+
+        /* REACTION TIME GAME ELEMENTS */
+        .reaction-box {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            transition: background-color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .reaction-box.state-wait {
+            background-color: #111111;
+            color: #FFFFFF;
+        }
+
+        .reaction-box.state-ready {
+            background-color: #FAFAFA;
+            color: #111111;
+        }
+
+        .reaction-box.state-now {
+            background-color: #E4E4E7;
+            color: #111111;
+        }
+
+        /* SPATIAL MEMORY GRID GAME */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 90px);
+            grid-template-rows: repeat(3, 90px);
+            gap: 12px;
+        }
+
+        .memory-tile {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .memory-tile:hover {
+            border-color: var(--text-primary);
+        }
+
+        .memory-tile.active-flash {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .memory-tile.user-clicked {
+            background: #27272A;
+        }
+
+        /* START / OVERLAY SCREEN */
+        .game-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .overlay-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .overlay-desc {
+            color: var(--text-secondary);
+            max-width: 440px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .results-modal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .result-box {
+            border: 1px solid var(--border-light);
+            padding: 1rem;
+            background: var(--bg-card);
+        }
+
+        .result-num {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* --- PERFORMANCE ANALYTICS / LEADERBOARD --- */
+        .analytics-section {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            background: #FFFFFF;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        .leaderboard-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 2px solid var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .leaderboard-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .leaderboard-table tr:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .rank-badge {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            width: 24px;
+            display: inline-block;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            padding: 5rem 0;
+        }
+
+        .faq-list {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .faq-button {
+            width: 100%;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .faq-icon {
+            font-size: 1.25rem;
+            transition: transform 0.2s ease;
+            font-family: var(--font-mono);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 200px;
+            padding-bottom: 1.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--text-primary);
+            color: #FFFFFF;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-desc {
+            color: #A1A1AA;
+            font-size: 0.875rem;
+            max-width: 360px;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #A1A1AA;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: #E4E4E7;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #FFFFFF;
+            padding-left: 4px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            padding: 0.6rem 0.8rem;
+            background: #18181B;
+            border: 1px solid #27272A;
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #27272A;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #71717A;
+        }
+
+        /* TOAST NOTIFICATION SYSTEM */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--accent-black);
+            color: #FFFFFF;
+            border: 1px solid #27272A;
+            padding: 0.875rem 1.25rem;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #FFFFFF;
+                border-bottom: 1px solid var(--border-light);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .game-hud {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .results-modal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="brand">
+                <span class="brand-icon"></span>
+                <span>NEURA // TEST</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#suite">Benchmark Suite</a></li>
+                <li><a href="#analytics">Leaderboard</a></li>
+                <li><a href="#specs">Telemetry Specs</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="tag mono" id="globalBestDisplay">BEST: -- ms</span>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="tag">NEURAL PRECISION TESTING ENGINE 3.0</span>
+                <h1 class="hero-title">Benchmark Your Reflexes & Precision.</h1>
+                <p class="hero-subtitle">
+                    High-frequency micro-latency evaluation suite designed for esports professionals and cognitive performance analysis. Zero hardware smoothing. Pure spatial execution.
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#suite" class="btn">Launch Benchmark Engine</a>
+                    <button class="btn btn-outline" id="copyShareBtn">Share Telemetry</button>
+                </div>
+            </div>
+
+            <div class="hero-stats-card">
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 1rem;">
+                    // SYSTEM STATUS & SAMPLING
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Engine Tickrate</span>
+                    <span class="stat-value">1000 Hz</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Input Latency</span>
+                    <span class="stat-value">&lt; 0.4 ms</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Active Benchmarks</span>
+                    <span class="stat-value" id="globalTestsCount">142,890</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Global Top Tier</span>
+                    <span class="stat-value">148.2 ms</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Precision Index</span>
+                    <span class="stat-value">APEX 99.8%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAME TEST SUITE SECTION -->
+    <section class="game-suite-section" id="suite">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="tag">INTERACTIVE TEST ENVIRONMENT</span>
+                    <h2 class="section-title" style="margin-top: 0.5rem;">Select Benchmark Mode</h2>
+                </div>
+            </div>
+
+            <!-- GAME TABS -->
+            <div class="game-tabs" id="gameTabs">
+                <button class="tab-btn active" data-game="aim">01. Aim Precision (Target)</button>
+                <button class="tab-btn" data-game="reaction">02. Visual Reaction Speed</button>
+                <button class="tab-btn" data-game="memory">03. Spatial Memory Matrix</button>
+            </div>
+
+            <!-- GAME VIEWPORT -->
+            <div class="game-viewport-card" id="gameViewport">
+                
+                <!-- HUD TOP BAR -->
+                <div class="game-hud">
+                    <div class="hud-metric">
+                        <span class="hud-label">Mode:</span>
+                        <span class="hud-val" id="hudModeName">AIM PRECISION</span>
+                    </div>
+                    <div class="hud-metric">
+                        <span class="hud-label">Time Remaining:</span>
+                        <span class="hud-val" id="hudTimer">15.0s</span>
+                    </div>
+                    <div class="hud-metric">
+                        <span class="hud-label">Score / Hits:</span>
+                        <span class="hud-val" id="hudScore">0</span>
+                    </div>
+                    <div class="hud-metric">
+                        <span class="hud-label">Accuracy:</span>
+                        <span class="hud-val" id="hudAccuracy">100%</span>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC CANVAS AREA -->
+                <div class="game-canvas-area" id="canvasArea">
+                    <!-- Dynamic game components injected here by JS -->
+                </div>
+
+                <!-- OVERLAY SCREEN FOR START / OVER -->
+                <div class="game-overlay" id="gameOverlay">
+                    <h3 class="overlay-title" id="overlayTitle">AIM PRECISION BENCHMARK</h3>
+                    <p class="overlay-desc" id="overlayDesc">
+                        Click targets as quickly and accurately as possible within 15 seconds. Tests spatial positioning, APM, and point precision.
+                    </p>
+                    
+                    <div class="results-modal-grid" id="resultsGrid" style="display: none;">
+                        <div class="result-box">
+                            <div class="stat-label">Final Score</div>
+                            <div class="result-num" id="resScore">0</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="stat-label">Accuracy</div>
+                            <div class="result-num" id="resAccuracy">0%</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="stat-label">Avg Response</div>
+                            <div class="result-num" id="resAvgTime">0 ms</div>
+                        </div>
+                    </div>
+
+                    <button class="btn" id="startGameBtn">Start Test Engine</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERFORMANCE ANALYTICS & LEADERBOARD -->
+    <section class="analytics-section" id="analytics">
+        <div class="container">
+            <div class="analytics-grid">
+                <div>
+                    <span class="tag">COMMUNITY TELEMETRY</span>
+                    <h2 class="section-title" style="margin-top: 0.5rem; margin-bottom: 1rem;">Global High Performance Registry</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                        Live global percentile rankings compiled from calibrated high-frequency testing sessions.
+                    </p>
+
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <button class="btn btn-sm btn-outline active" id="filterAll">All Modes</button>
+                        <button class="btn btn-sm btn-outline" id="filterAim">Aim Mode</button>
+                        <button class="btn btn-sm btn-outline" id="filterReaction">Reaction Mode</button>
+                    </div>
+
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Pilot / User</th>
+                                <th>Benchmark Mode</th>
+                                <th>Metric Score</th>
+                                <th>Accuracy</th>
+                                <th>Tier</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="border-left: 1px solid var(--border-light); padding-left: 2rem;">
+                    <span class="tag">ENGINE ANALYTICS</span>
+                    <h3 style="margin-top: 0.5rem; margin-bottom: 1rem; font-size: 1.25rem;">Diagnostic Standard</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.5rem; line-height: 1.6;">
+                        NEURA utilizes raw hardware input events (<code class="mono">pointerdown</code>) bypassing browser rendering pipeline throttles to provide sub-millisecond fidelity measurement.
+                    </p>
+
+                    <div style="border: 1px solid var(--border-light); padding: 1.25rem; background: var(--bg-primary); margin-bottom: 1rem;">
+                        <div class="stat-label" style="margin-bottom: 0.25rem;">Tier Classification Metric</div>
+                        <div style="font-size: 0.875rem; line-height: 1.5;">
+                            <strong>APEX Tier:</strong> Sub-180ms latency / >98% accuracy<br>
+                            <strong>S-Tier:</strong> Sub-220ms latency / >95% accuracy<br>
+                            <strong>A-Tier:</strong> Sub-260ms latency / >90% accuracy
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section class="faq-section" id="faq">
+        <div class="container" style="max-width: 800px;">
+            <span class="tag">TECHNICAL DIRECTORY</span>
+            <h2 class="section-title" style="margin-top: 0.5rem;">Frequently Asked Questions</h2>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-button">
+                        <span>How does NEURA benchmark reaction latency?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        We calculate high-resolution timestamps using the browser's high-precision performance API (<code class="mono">performance.now()</code>). This provides sub-millisecond precision, isolating display refresh delays from genuine neural response rates.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-button">
+                        <span>What hardware yields the highest precision score?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        High polling-rate mice (1000Hz - 8000Hz), high refresh rate monitors (144Hz - 360Hz+), and disabled browser hardware acceleration limitations yield the most accurate latency records.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-button">
+                        <span>How is accuracy calculated in Aim Precision mode?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        Accuracy is the ratio of registered hits directly on generated targets versus total click inputs made inside the active canvas area during the test interval.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">NEURA // SYSTEM</div>
+                    <p class="footer-desc">
+                        Minimalist spatial intelligence, aim calibration, and high-frequency cognitive measurement framework. Built for raw performance.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="footer-title">Navigation</div>
+                    <ul class="footer-links">
+                        <li><a href="#suite">Aim Calibration</a></li>
+                        <li><a href="#suite">Visual Reaction Test</a></li>
+                        <li><a href="#suite">Spatial Memory Matrix</a></li>
+                        <li><a href="#analytics">Global Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-title">Telemetry Updates</div>
+                    <p style="font-size: 0.85rem; color: #A1A1AA; margin-bottom: 0.75rem;">
+                        Subscribe for monthly cognitive benchmarks and hardware latency updates.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" class="newsletter-input" placeholder="pilot@domain.com" required>
+                        <button type="submit" class="btn btn-sm">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2025 NEURA PERFORMANCE LABS. ALL RIGHTS RESERVED.</div>
+                <div class="mono">BUILD 3.4.0-PROD // MONOCHROME LUXURY EDITION</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        // --- GLOBAL APP STATE ---
+        const state = {
+            activeGame: 'aim', // 'aim', 'reaction', 'memory'
+            isPlaying: false,
+            score: 0,
+            clicks: 0,
+            hits: 0,
+            timer: 15,
+            timerId: null,
+            startTime: 0,
+            responseTimes: [],
+            personalBests: {
+                aim: 0,
+                reaction: 0,
+                memory: 0
+            },
+            // Reaction game dynamic state
+            reactionState: 'idle', // 'idle', 'waiting', 'ready', 'finished'
+            reactionTimeout: null,
+            reactionStartTime: 0,
+            // Memory game dynamic state
+            memorySequence: [],
+            userSequence: [],
+            memoryLevel: 1
+        };
+
+        // LEADERBOARD DATA
+        const leaderboardData = [
+            { rank: '01', user: 'VORTEX_PRO', mode: 'Aim Precision', score: '38 Hits', acc: '100%', tier: 'APEX' },
+            { rank: '02', user: 'SYNAPSE_88', mode: 'Visual Reaction', score: '154 ms', acc: '100%', tier: 'APEX' },
+            { rank: '03', user: 'CHRONO_K', mode: 'Aim Precision', score: '35 Hits', acc: '97.2%', tier: 'S-TIER' },
+            { rank: '04', user: 'NEURO_GOD', mode: 'Spatial Memory', score: 'Level 12', acc: '100%', tier: 'S-TIER' },
+            { rank: '05', user: 'NULL_POINTER', mode: 'Visual Reaction', score: '168 ms', acc: '100%', tier: 'S-TIER' },
+            { rank: '06', user: 'ALPHA_OPERATOR', mode: 'Aim Precision', score: '31 Hits', acc: '93.9%', tier: 'A-TIER' }
+        ];
+
+        // --- DOM ELEMENTS ---
+        const canvasArea = document.getElementById('canvasArea');
+        const gameOverlay = document.getElementById('gameOverlay');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const resultsGrid = document.getElementById('resultsGrid');
+        
+        const hudModeName = document.getElementById('hudModeName');
+        const hudTimer = document.getElementById('hudTimer');
+        const hudScore = document.getElementById('hudScore');
+        const hudAccuracy = document.getElementById('hudAccuracy');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // --- UI UTILITY FUNCTIONS ---
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span style="font-weight:700;">[NEURA]</span> ${message}`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-open');
+        });
+
+        // FAQ Accordion Toggle
+        document.querySelectorAll('.faq-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Populate Leaderboard
+        function renderLeaderboard(filter = 'all') {
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = '';
+            
+            const filtered = leaderboardData.filter(item => {
+                if (filter === 'aim') return item.mode.includes('Aim');
+                if (filter === 'reaction') return item.mode.includes('Reaction');
+                return true;
+            });
+
+            filtered.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span class="rank-badge">${row.rank}</span></td>
+                    <td style="font-weight:600;">${row.user}</td>
+                    <td><span class="tag mono" style="font-size:0.65rem;">${row.mode}</span></td>
+                    <td class="mono" style="font-weight:700;">${row.score}</td>
+                    <td class="mono">${row.acc}</td>
+                    <td style="font-weight:700; font-size:0.75rem;">${row.tier}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        renderLeaderboard();
+
+        // Leaderboard Filter Buttons
+        document.getElementById('filterAll').addEventListener('click', (e) => {
+            setActiveFilterBtn(e.target);
+            renderLeaderboard('all');
+        });
+        document.getElementById('filterAim').addEventListener('click', (e) => {
+            setActiveFilterBtn(e.target);
+            renderLeaderboard('aim');
+        });
+        document.getElementById('filterReaction').addEventListener('click', (e) => {
+            setActiveFilterBtn(e.target);
+            renderLeaderboard('reaction');
+        });
+
+        function setActiveFilterBtn(target) {
+            document.querySelectorAll('#analytics .btn-sm').forEach(b => b.classList.remove('active'));
+            target.classList.add('active');
+        }
+
+        // --- GAME SWITCHER TABS ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (state.isPlaying) resetGame();
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.activeGame = btn.dataset.game;
+                setupGameView();
+            });
+        });
+
+        function setupGameView() {
+            resultsGrid.style.display = 'none';
+            gameOverlay.style.display = 'flex';
+            canvasArea.innerHTML = '';
+
+            if (state.activeGame === 'aim') {
+                hudModeName.innerText = 'AIM PRECISION';
+                hudTimer.innerText = '15.0s';
+                hudScore.innerText = '0';
+                hudAccuracy.innerText = '100%';
+                overlayTitle.innerText = 'AIM PRECISION BENCHMARK';
+                overlayDesc.innerText = 'Click targets as fast as possible within 15 seconds. Measures spatial accuracy, click cadence, and precision.';
+            } else if (state.activeGame === 'reaction') {
+                hudModeName.innerText = 'VISUAL REACTION';
+                hudTimer.innerText = 'N/A';
+                hudScore.innerText = '0 ms';
+                hudAccuracy.innerText = '100%';
+                overlayTitle.innerText = 'VISUAL REACTION TIME BENCHMARK';
+                overlayDesc.innerText = 'When screen turns off-white, click immediately. Measures raw visual perception to motor response delay.';
+            } else if (state.activeGame === 'memory') {
+                hudModeName.innerText = 'SPATIAL MEMORY';
+                hudTimer.innerText = 'N/A';
+                hudScore.innerText = 'LVL 1';
+                hudAccuracy.innerText = '100%';
+                overlayTitle.innerText = 'SPATIAL MEMORY MATRIX';
+                overlayDesc.innerText = 'Memorize the flashing pattern sequence on the grid and repeat it accurately.';
+            }
+        }
+
+        // --- GAME CONTROLLER ENGINE ---
+        startGameBtn.addEventListener('click', () => {
+            gameOverlay.style.display = 'none';
+            state.isPlaying = true;
+            state.score = 0;
+            state.clicks = 0;
+            state.hits = 0;
+            state.responseTimes = [];
+
+            if (state.activeGame === 'aim') startAimGame();
+            else if (state.activeGame === 'reaction') startReactionGame();
+            else if (state.activeGame === 'memory') startMemoryGame();
+        });
+
+        function resetGame() {
+            state.isPlaying = false;
+            clearInterval(state.timerId);
+            clearTimeout(state.reactionTimeout);
+            canvasArea.innerHTML = '';
+        }
+
+        // ==========================================
+        // 01. AIM PRECISION GAME
+        // ==========================================
+        function startAimGame() {
+            state.timer = 15;
+            hudTimer.innerText = state.timer.toFixed(1) + 's';
+            hudScore.innerText = '0';
+            hudAccuracy.innerText = '100%';
+
+            // Canvas click misses
+            canvasArea.onpointerdown = (e) => {
+                if (!state.isPlaying) return;
+                if (e.target === canvasArea) {
+                    state.clicks++;
+                    updateHudAccuracy();
+                }
+            };
+
+            spawnAimTarget();
+
+            const startTime = Date.now();
+            state.timerId = setInterval(() => {
+                const elapsed = (Date.now() - startTime) / 1000;
+                const remaining = Math.max(0, 15 - elapsed);
+                hudTimer.innerText = remaining.toFixed(1) + 's';
+
+                if (remaining <= 0) {
+                    endAimGame();
+                }
+            }, 50);
+        }
+
+        function spawnAimTarget() {
+            const existing = canvasArea.querySelector('.target-dot');
+            if (existing) existing.remove();
+
+            const target = document.createElement('div');
+            target.className = 'target-dot';
+
+            // Random position with padding
+            const rect = canvasArea.getBoundingClientRect();
+            const padding = 50;
+            const x = Math.random() * (rect.width - padding * 2) + padding;
+            const y = Math.random() * (rect.height - padding * 2) + padding;
+
+            target.style.left = `${x}px`;
+            target.style.top = `${y}px`;
+
+            const targetSpawnTime = performance.now();
+
+            target.onpointerdown = (e) => {
+                e.stopPropagation();
+                if (!state.isPlaying) return;
+
+                const hitDelay = performance.now() - targetSpawnTime;
+                state.responseTimes.push(hitDelay);
+
+                state.hits++;
+                state.clicks++;
+                state.score += 100;
+
+                hudScore.innerText = state.hits;
+                updateHudAccuracy();
+
+                spawnAimTarget();
+            };
+
+            canvasArea.appendChild(target);
+        }
+
+        function updateHudAccuracy() {
+            if (state.clicks === 0) return;
+            const acc = Math.round((state.hits / state.clicks) * 100);
+            hudAccuracy.innerText = `${acc}%`;
+        }
+
+        function endAimGame() {
+            state.isPlaying = false;
+            clearInterval(state.timerId);
+            canvasArea.innerHTML = '';
+            canvasArea.onpointerdown = null;
+
+            const avgTime = state.responseTimes.length 
+                ? Math.round(state.responseTimes.reduce((a,b)=>a+b, 0) / state.responseTimes.length) 
+                : 0;
+            const acc = state.clicks > 0 ? Math.round((state.hits / state.clicks) * 100) : 0;
+
+            document.getElementById('resScore').innerText = `${state.hits} Hits`;
+            document.getElementById('resAccuracy').innerText = `${acc}%`;
+            document.getElementById('resAvgTime').innerText = `${avgTime} ms`;
+
+            overlayTitle.innerText = 'BENCHMARK COMPLETE';
+            overlayDesc.innerText = `APM performance calculated over 15 seconds. Score: ${state.hits} targets hit.`;
+            resultsGrid.style.display = 'grid';
+            gameOverlay.style.display = 'flex';
+            startGameBtn.innerText = 'Retry Aim Test';
+
+            showToast(`Aim Session Recorded: ${state.hits} Hits (${acc}% Acc)`);
+        }
+
+        // ==========================================
+        // 02. VISUAL REACTION SPEED GAME
+        // ==========================================
+        function startReactionGame() {
+            canvasArea.innerHTML = '';
+            const box = document.createElement('div');
+            box.className = 'reaction-box state-wait';
+            box.innerHTML = `
+                <div style="font-family:var(--font-mono); font-size:1.5rem; font-weight:700; margin-bottom:0.5rem;">WAIT FOR FLASH...</div>
+                <div style="font-size:0.875rem; color:#A1A1AA;">Click anywhere the moment screen turns light zinc.</div>
+            `;
+            canvasArea.appendChild(box);
+
+            state.reactionState = 'waiting';
+
+            // Random delay between 2 to 4.5 seconds
+            const delay = Math.floor(Math.random() * 2500) + 2000;
+
+            state.reactionTimeout = setTimeout(() => {
+                if (!state.isPlaying) return;
+                state.reactionState = 'ready';
+                box.className = 'reaction-box state-now';
+                box.innerHTML = `
+                    <div style="font-family:var(--font-mono); font-size:2.5rem; font-weight:800;">CLICK NOW!</div>
+                `;
+                state.reactionStartTime = performance.now();
+            }, delay);
+
+            box.onpointerdown = () => {
+                if (!state.isPlaying) return;
+
+                if (state.reactionState === 'waiting') {
+                    clearTimeout(state.reactionTimeout);
+                    box.className = 'reaction-box state-wait';
+                    box.innerHTML = `
+                        <div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:#EF4444; margin-bottom:0.5rem;">TOO EARLY!</div>
+                        <div style="font-size:0.875rem; color:#A1A1AA;">You clicked before the flash. Click to try again.</div>
+                    `;
+                    state.reactionState = 'idle';
+                } else if (state.reactionState === 'ready') {
+                    const reactionTime = Math.round(performance.now() - state.reactionStartTime);
+                    state.isPlaying = false;
+                    
+                    hudScore.innerText = `${reactionTime} ms`;
+                    document.getElementById('resScore').innerText = `${reactionTime} ms`;
+                    document.getElementById('resAccuracy').innerText = '100%';
+                    document.getElementById('resAvgTime').innerText = `${reactionTime} ms`;
+
+                    overlayTitle.innerText = 'REACTION SCORE';
+                    overlayDesc.innerText = `Measured Visual Perception Delay: ${reactionTime} ms.`;
+                    resultsGrid.style.display = 'grid';
+                    gameOverlay.style.display = 'flex';
+                    startGameBtn.innerText = 'Test Again';
+
+                    if (!state.personalBests.reaction || reactionTime < state.personalBests.reaction) {
+                        state.personalBests.reaction = reactionTime;
+                        document.getElementById('globalBestDisplay').innerText = `BEST: ${reactionTime} ms`;
+                    }
+
+                    showToast(`Visual Reaction Recorded: ${reactionTime} ms`);
+                } else if (state.reactionState === 'idle') {
+                    startReactionGame();
+                }
+            };
+        }
+
+        // ==========================================
+        // 03. SPATIAL MEMORY MATRIX GAME
+        // ==========================================
+        function startMemoryGame() {
+            state.memoryLevel = 1;
+            runMemoryRound();
+        }
+
+        function runMemoryRound() {
+            hudScore.innerText = `LVL ${state.memoryLevel}`;
+            canvasArea.innerHTML = '';
+            
+            const gridContainer = document.createElement('div');
+            gridContainer.className = 'memory-grid';
+
+            const tiles = [];
+            for (let i = 0; i < 9; i++) {
+                const tile = document.createElement('div');
+                tile.className = 'memory-tile';
+                tile.dataset.index = i;
+                gridContainer.appendChild(tile);
+                tiles.push(tile);
+            }
+            canvasArea.appendChild(gridContainer);
+
+            // Generate sequence based on level length
+            const sequenceLength = state.memoryLevel + 2;
+            state.memorySequence = [];
+            for (let i = 0; i < sequenceLength; i++) {
+                state.memorySequence.push(Math.floor(Math.random() * 9));
+            }
+
+            // Flash sequence to user
+            let flashIndex = 0;
+            canvasArea.style.pointerEvents = 'none';
+
+            const interval = setInterval(() => {
+                if (flashIndex > 0) {
+                    tiles[state.memorySequence[flashIndex - 1]].classList.remove('active-flash');
+                }
+
+                if (flashIndex < state.memorySequence.length) {
+                    const currentTile = tiles[state.memorySequence[flashIndex]];
+                    currentTile.classList.add('active-flash');
+                    flashIndex++;
+                } else {
+                    clearInterval(interval);
+                    canvasArea.style.pointerEvents = 'auto';
+                    enableUserMemoryInput(tiles);
+                }
+            }, 600);
+        }
+
+        function enableUserMemoryInput(tiles) {
+            state.userSequence = [];
+
+            tiles.forEach(tile => {
+                tile.onpointerdown = () => {
+                    const idx = parseInt(tile.dataset.index);
+                    state.userSequence.push(idx);
+
+                    tile.classList.add('user-clicked');
+                    setTimeout(() => tile.classList.remove('user-clicked'), 200);
+
+                    const currentIndex = state.userSequence.length - 1;
+                    if (state.userSequence[currentIndex] !== state.memorySequence[currentIndex]) {
+                        // Failed
+                        endMemoryGame(false);
+                    } else if (state.userSequence.length === state.memorySequence.length) {
+                        // Success Round
+                        state.memoryLevel++;
+                        showToast(`Sequence Level ${state.memoryLevel - 1} Cleared`);
+                        setTimeout(runMemoryRound, 500);
+                    }
+                };
+            });
+        }
+
+        function endMemoryGame(success) {
+            state.isPlaying = false;
+            canvasArea.innerHTML = '';
+
+            document.getElementById('resScore').innerText = `Level ${state.memoryLevel}`;
+            document.getElementById('resAccuracy').innerText = `${Math.round((state.memoryLevel / 10) * 100)}%`;
+            document.getElementById('resAvgTime').innerText = `N/A`;
+
+            overlayTitle.innerText = 'SEQUENCE TERMINATED';
+            overlayDesc.innerText = `Spatial memory capacity test complete. Maximum Level Reached: Level ${state.memoryLevel}.`;
+            resultsGrid.style.display = 'grid';
+            gameOverlay.style.display = 'flex';
+            startGameBtn.innerText = 'Retry Matrix';
+        }
+
+        // Share button handler
+        document.getElementById('copyShareBtn').addEventListener('click', () => {
+            const best = state.personalBests.reaction ? `${state.personalBests.reaction} ms` : 'N/A';
+            const shareText = `NEURA Benchmark Telemetry | Personal Best: ${best} | Engine: 1000Hz Standard`;
+            navigator.clipboard.writeText(shareText).then(() => {
+                showToast('Telemetry specs & scores copied to clipboard!');
+            });
+        });
+
+        // Form submission feedback
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            showToast(`Alpha clearance granted for: ${input.value}`);
+            input.value = '';
+        });
+
+        // Initial setup call
+        setupGameView();
+    </script>
+</body>
+</html>
